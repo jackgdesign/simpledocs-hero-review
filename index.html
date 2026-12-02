@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SimpleDocs homepage hero: iterations for review</title>
+<!--
+  Client review page. Mock of the live simpledocs.com hero (measured 2026-11-27) with the hero
+  illustration slot filled by a frozen iteration from versions/. The switcher (bottom right)
+  reloads the page with ?v=ID so every iteration starts clean, exactly as it would on the site.
+  Source: SimpleDocs 360 Illustrations/review/ in the workspace. Don't edit the published copy.
+-->
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --bg:#151127; --banner:#19181d; --yellow:#ffdb1d; --ink:#32303e;
+    --margin:clamp(16px, calc(7.044vw - 21.4px), 80px);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:#fff;font-family:Metropolis,Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+
+  .banner{height:38px;background:var(--banner);display:flex;align-items:center;justify-content:center;position:relative;font-size:clamp(14px,.2vw + 13.4px,16px);letter-spacing:-.01em;padding:0 44px;white-space:nowrap}
+  .banner span{overflow:hidden;text-overflow:ellipsis}
+  .banner svg{margin-left:10px;flex:none}
+  .banner .x{position:absolute;right:16px;top:11px}
+
+  .nav{height:64px;display:flex;align-items:center;padding:0 var(--margin);gap:32px;position:relative;z-index:2}
+  .nav .logo{width:160px;color:#fff;display:block}
+  .nav .logo svg{display:block;width:100%;height:auto}
+  .nav .links{display:flex;gap:32px;margin-left:16px;font-size:16px;font-weight:500}
+  .nav .links span{display:flex;align-items:center;gap:8px}
+  .nav .right{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:16px;font-weight:500}
+  .nav .cta{background:var(--yellow);color:var(--ink);border-radius:999px;height:44px;padding:0 22px;display:flex;align-items:center}
+  .nav .burger{display:none;margin-left:auto}
+  @media (max-width:991px){ .nav .links,.nav .right{display:none} .nav .burger{display:block} .nav .logo{width:140px} }
+
+  .hero{position:relative;overflow:hidden;padding:96px var(--margin) 120px;text-align:center}
+  .hero .glow{position:absolute;left:50%;top:826px;width:70%;max-width:1008px;height:616px;transform:translateX(-50%);background:#392f6a;filter:blur(100px);pointer-events:none}
+  .hero .inner{position:relative;max-width:1280px;margin:0 auto}
+  .eyebrow{margin:0;font-size:clamp(13px,.1vw + 12.5px,14px);text-transform:uppercase;letter-spacing:-.01em}
+  h1{margin:24px 0 0;font-size:clamp(40px, calc(1.3vw + 41.3px), 60px);font-weight:500;letter-spacing:-.05em;line-height:1.1}
+  .lede{margin:16px auto 0;font-size:clamp(16px, calc(.17vw + 15.6px), 18px);line-height:1.6;letter-spacing:-.01em;max-width:44em}
+  .buttons{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .button{height:49px;padding:0 25px;border-radius:999px;border:1.5px solid;display:flex;align-items:center;font-size:18px;font-weight:500;letter-spacing:-.01em}
+  .button.primary{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .button.secondary{border-color:#98979e;color:#fff}
+  .slot{margin-top:64px;min-height:200px}
+  .slot-msg{padding:80px 0;color:rgba(255,255,255,.6);font-size:15px}
+
+  /* ---------- Iteration switcher (review chrome, not part of the design) ---------- */
+  .rv{position:fixed;right:20px;bottom:20px;z-index:1000;width:300px;max-width:calc(100vw - 24px);
+    font:500 13px/1.4 Metropolis,system-ui,sans-serif;color:#fff;text-align:left;
+    background:rgba(22,20,30,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 18px 50px -12px rgba(0,0,0,.6)}
+  .rv button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+  .rv button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:8px}
+  .rv-head{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px}
+  .rv-kicker{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+  .rv-count{margin-left:auto;font-size:12px;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+  .rv-chev{width:10px;height:10px;transition:transform .2s}
+  .rv.is-closed .rv-chev{transform:rotate(180deg)}
+  .rv-cur{display:none;padding:0 14px 12px;margin-top:-6px;font-weight:600}
+  .rv.is-closed .rv-cur{display:block}
+  .rv-body{padding:0 8px 8px}
+  .rv.is-closed .rv-body{display:none}
+  .rv-list{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:min(50vh,360px);overflow:auto}
+  .rv-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 8px;border-radius:9px}
+  .rv-item:hover{background:rgba(255,255,255,.07)}
+  .rv-item[aria-current=true]{background:rgba(255,255,255,.12)}
+  .rv-dot{flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4)}
+  .rv-item[aria-current=true] .rv-dot{background:var(--yellow);border-color:var(--yellow)}
+  .rv-label{flex:1;min-width:0}
+  /* Draft badge: only drafts carry "public": false, and publish.sh strips drafts, so the
+     public page never shows one. */
+  .rv-draft{flex:none;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#151127;background:rgba(255,255,255,.55)}
+  .rv-cur .rv-draft{margin-left:8px;vertical-align:1px}
+  .rv-date{flex:none;font-size:11px;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+  .rv-note{margin:6px 8px 4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);font-weight:400;color:rgba(255,255,255,.72)}
+  .rv-note:empty{display:none}
+  .rv-keys{margin:8px 8px 2px;font-size:11px;color:rgba(255,255,255,.4)}
+  @media (max-width:479px){ .rv{right:12px;left:12px;bottom:12px;width:auto} .rv-keys{display:none} }
+</style>
+</head>
+<body>
+  <div class="banner"><span>New: Introducing SimpleDocs 360, our AI-native CLM platform</span>
+    <svg width="14" height="12" viewBox="0 0 14 12" fill="none"><path d="M1 6h11M7.5 1.5 12 6l-4.5 4.5" stroke="#fff" stroke-width="1.4"/></svg>
+    <svg class="x" width="17" height="17" viewBox="0 0 17 17"><path d="M1 1l15 15M16 1 1 16" stroke="#fff" stroke-width="1.4"/></svg>
+  </div>
+  <header class="nav">
+    <a class="logo" id="logo" aria-label="SimpleDocs"></a>
+    <nav class="links">
+      <span>Products <svg width="11" height="7" viewBox="0 0 11 7"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="#fff" stroke-width="1.4"/></svg></span>
+      <span>Resources <svg width="11" height="7" viewBox="0 0 11 7"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="#fff" stroke-width="1.4"/></svg></span>
+      <span>Company <svg width="11" height="7" viewBox="0 0 11 7"><path d="M1 1l4.5 4.5L10 1" fill="none" stroke="#fff" stroke-width="1.4"/></svg></span>
+      <span>Pricing</span>
+    </nav>
+    <div class="right"><span>Login</span><span class="cta">Book Demo</span></div>
+    <svg class="burger" width="36" height="18" viewBox="0 0 36 18"><path d="M0 1h36M0 17h36" stroke="#fff" stroke-width="2"/></svg>
+  </header>
+
+  <section class="hero">
+    <div class="glow"></div>
+    <div class="inner">
+      <p class="eyebrow">Introducing SimpleDocs 360</p>
+      <h1>AI-native CLM.</h1>
+      <p class="lede">The promise of contract lifecycle management, without the complexity.</p>
+      <div class="buttons">
+        <a class="button primary">Book Demo</a>
+        <a class="button secondary">Explore SimpleDocs 360</a>
+      </div>
+      <div class="slot" id="slot"></div>
+    </div>
+  </section>
+
+  <aside class="rv" id="rv" aria-label="Choose an iteration" hidden>
+    <button class="rv-head" id="rv-toggle" aria-expanded="true" aria-controls="rv-body">
+      <span class="rv-kicker">Iteration</span>
+      <span class="rv-count" id="rv-count"></span>
+      <svg class="rv-chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 6.5 5 2.5l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <div class="rv-cur" id="rv-cur"></div>
+    <div class="rv-body" id="rv-body">
+      <ul class="rv-list" id="rv-list"></ul>
+      <p class="rv-note" id="rv-note"></p>
+      <p class="rv-keys">← → to switch</p>
+    </div>
+  </aside>
+
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  fetch('wordmark.svg').then(r => r.text()).then(t => $('logo').innerHTML = t);
+
+  let items = [];
+  try { items = await (await fetch('versions.json', { cache: 'no-store' })).json(); } catch (e) {}
+  if (!items.length) { $('slot').innerHTML = '<p class="slot-msg">Nothing to review yet.</p>'; return; }
+
+  const want = new URLSearchParams(location.search).get('v');
+  const idx = Math.max(0, items.findIndex(it => it.id === want) >= 0
+    ? items.findIndex(it => it.id === want)
+    : items.findIndex(it => it.default));
+  const cur = items[idx];
+
+  // Switching reloads the page, so each iteration's scene starts from scratch. Keep the scroll
+  // position and the panel's open/closed state across the reload.
+  const go = i => {
+    const it = items[(i + items.length) % items.length];
+    sessionStorage.setItem('rv-scroll', String(scrollY));
+    location.search = '?v=' + encodeURIComponent(it.id);
+  };
+  const fmt = d => d ? new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+
+  $('rv-count').textContent = (idx + 1) + ' / ' + items.length;
+  const draft = '<span class="rv-draft">Draft</span>';
+  $('rv-cur').textContent = cur.label;
+  if (cur.public === false) $('rv-cur').insertAdjacentHTML('beforeend', draft);
+  $('rv-note').textContent = cur.note || '';
+  items.forEach((it, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = '<button class="rv-item"><span class="rv-dot"></span><span class="rv-label"></span><span class="rv-date"></span></button>';
+    const b = li.firstChild;
+    b.querySelector('.rv-label').textContent = it.label;
+    b.querySelector('.rv-date').textContent = fmt(it.date);
+    if (it.public === false) b.querySelector('.rv-date').insertAdjacentHTML('beforebegin', draft);
+    b.setAttribute('aria-current', String(i === idx));
+    b.addEventListener('click', () => i !== idx && go(i));
+    $('rv-list').appendChild(li);
+  });
+  const setOpen = open => {
+    $('rv').classList.toggle('is-closed', !open);
+    $('rv-toggle').setAttribute('aria-expanded', String(open));
+    sessionStorage.setItem('rv-open', open ? '1' : '0');
+  };
+  // Starts collapsed on phones, where the open panel would cover the illustration.
+  const saved = sessionStorage.getItem('rv-open');
+  setOpen(saved ? saved === '1' : innerWidth >= 480);
+  $('rv-toggle').addEventListener('click', () => setOpen($('rv').classList.contains('is-closed')));
+  $('rv').hidden = false;
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea,[contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight') go(idx + 1);
+    if (e.key === 'ArrowLeft') go(idx - 1);
+  });
+
+  // Mount the frozen embed. Scripts inserted via innerHTML don't run, so re-create them in order.
+  const html = await (await fetch('versions/' + cur.id + '.html', { cache: 'no-store' })).text();
+  const slot = $('slot');
+  slot.innerHTML = html;
+  for (const old of slot.querySelectorAll('script')) {
+    const s = document.createElement('script');
+    for (const a of old.attributes) s.setAttribute(a.name, a.value);
+    s.textContent = old.textContent;
+    old.replaceWith(s);
+  }
+  const y = sessionStorage.getItem('rv-scroll');
+  if (y !== null) { sessionStorage.removeItem('rv-scroll'); requestAnimationFrame(() => scrollTo(0, +y)); }
+})();
+</script>
+</body>
+</html>

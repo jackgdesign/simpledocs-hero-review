@@ -1,0 +1,6 @@
+/* Metropolis, served from SimpleDocs' own Webflow CDN (same files as simpledocs.com). */
+@font-face{font-family:Metropolis;src:url(https://cdn.prod.website-files.com/63e25174374294089189756a/63e271eea569615e1f9bad81_Metropolis-Regular.woff2)format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Metropolis;src:url(https://cdn.prod.website-files.com/63e25174374294089189756a/63e271ee73cb699f4d2c6a9a_Metropolis-RegularItalic.woff2)format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Metropolis;src:url(https://cdn.prod.website-files.com/63e25174374294089189756a/63e271ee84a816884cfffa69_Metropolis-Medium.woff2)format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Metropolis;src:url(https://cdn.prod.website-files.com/63e25174374294089189756a/63e271ee73cb69e2da2c6a9b_Metropolis-SemiBold.woff2)format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Metropolis;src:url(https://cdn.prod.website-files.com/63e25174374294089189756a/63e271eed675e8fdd0df2b3e_Metropolis-Bold.woff2)format("woff2");font-weight:700;font-style:normal;font-display:swap}
